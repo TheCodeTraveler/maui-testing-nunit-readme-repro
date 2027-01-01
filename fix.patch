@@ -1,0 +1,72 @@
+diff --git a/MauiProgram.cs b/MauiProgram.cs
+index 217203c..901956a 100644
+--- a/MauiProgram.cs
++++ b/MauiProgram.cs
+@@ -1,4 +1,5 @@
+ using Microsoft.Maui.Testing;
++using NUnit.VisualStudio.TestAdapter.TestingPlatformAdapter;
+ 
+ namespace Repro;
+ 
+@@ -9,7 +10,7 @@ public static class MauiProgram
+         var builder = MauiTestApp.CreateBuilder();
+ 
+         builder.ConfigureTestApplication(testApplication =>
+-            testApplication.AddMSTest(() => [typeof(MauiProgram).Assembly]));
++            testApplication.AddNUnit(() => [typeof(MauiProgram).Assembly]));
+ 
+         return builder.Build();
+     }
+diff --git a/Repro.csproj b/Repro.csproj
+index db78f8e..f3c6823 100644
+--- a/Repro.csproj
++++ b/Repro.csproj
+@@ -10,6 +10,7 @@
+     <Nullable>enable</Nullable>
+     <RootNamespace>Repro</RootNamespace>
+     <EnableMSTestRunner>true</EnableMSTestRunner>
++    <EnableNUnitRunner>true</EnableNUnitRunner>
+     <ApplicationTitle>Repro</ApplicationTitle>
+     <ApplicationId>com.companyname.repro</ApplicationId>
+     <ApplicationVersion>1</ApplicationVersion>
+@@ -21,12 +22,13 @@
+   <ItemGroup>
+     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+     <PackageReference Include="Microsoft.Maui.Testing" Version="0.1.0-preview.19.26623.4" />
+-    <PackageReference Include="MSTest.TestAdapter" Version="4.3.2" />
+-    <PackageReference Include="MSTest.TestFramework" Version="4.3.2" />
++    <PackageReference Include="NUnit" Version="5.1.0" />
++    <PackageReference Include="NUnit3TestAdapter" Version="5.2.0" />
++    <PackageReference Include="Microsoft.Testing.Extensions.VSTestBridge" Version="2.3.2" />
+   </ItemGroup>
+ 
+   <ItemGroup>
+-    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
++    <Using Include="NUnit.Framework" />
+   </ItemGroup>
+ 
+ </Project>
+diff --git a/Test1.cs b/Test1.cs
+index 5b5bdf7..d83c657 100644
+--- a/Test1.cs
++++ b/Test1.cs
+@@ -1,9 +1,9 @@
+ namespace Repro;
+ 
+-[TestClass]
++[TestFixture]
+ public sealed class Test1
+ {
+-    [TestMethod]
++    [Test]
+     public void LabelText_CanBeSetAndRead()
+     {
+         var label = new Label
+@@ -11,6 +11,6 @@ public sealed class Test1
+             Text = "Hello, .NET MAUI!",
+         };
+ 
+-        Assert.AreEqual("Hello, .NET MAUI!", label.Text);
++        Assert.That(label.Text, Is.EqualTo("Hello, .NET MAUI!"));
+     }
+ }
