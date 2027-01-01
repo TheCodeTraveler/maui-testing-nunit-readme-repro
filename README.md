@@ -30,7 +30,7 @@ dotnet test -f net11.0-maccatalyst
   - `control` runs the template as it comes, with MSTest.
   - `fix` applies `fix.patch` and runs the NUnit test on both platforms.
 
-## Versions that work
+## Versions that work on iOS and Mac Catalyst
 
 ```xml
 <PackageReference Include="Microsoft.Maui.Testing" Version="0.1.0-preview.19.26623.4" />
@@ -38,5 +38,7 @@ dotnet test -f net11.0-maccatalyst
 <PackageReference Include="NUnit3TestAdapter" Version="5.2.0" />
 <PackageReference Include="Microsoft.Testing.Extensions.VSTestBridge" Version="2.3.2" />
 ```
+
+They don't work on Android: in a separate trial no test ran (`CodeBase is not supported on assemblies loaded from a single-file bundle`).
 
 The adapter's crash is [nunit/nunit3-vs-adapter#1549](https://github.com/nunit/nunit3-vs-adapter/issues/1549).

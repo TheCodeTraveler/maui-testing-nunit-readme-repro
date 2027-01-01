@@ -5,6 +5,10 @@ cd "$(dirname "$0")" || exit
 job=$1
 udid=$2
 mkdir -p logs
+
+# After a crash, macOS asks whether to reopen windows, and the next start of the app waits for an answer.
+defaults write com.companyname.repro ApplePersistenceIgnoreState -bool YES
+
 unexpected=0
 
 # A build left over from another job would mix the two test frameworks.
@@ -20,6 +24,8 @@ run() {
 	log="logs/$job-$platform.log"
 	dotnet test -f "net11.0-$platform" ${device[@]+"${device[@]}"} > "$log" 2>&1
 	code=$?
+	# On a GitHub runner the SDK colors its output, and the codes would hide words from the checks.
+	LC_ALL=C sed $'s/\033\\[[0-9;]*m//g' "$log" > "$log.plain" && mv "$log.plain" "$log"
 	echo
 	echo "dotnet test -f net11.0-$platform => exit code $code"
 	grep -aE 'PlatformNotSupportedException|add_CancelKeyPress|did not report any test results|Zero tests ran|Test run summary|^  (error|total|failed|succeeded):' "$log" | sed -E 's/^.*(Error running tests)/\1/' | head -n 8
