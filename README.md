@@ -3,7 +3,7 @@
 A `mauitest` project changed as [Switch to NUnit](https://github.com/dotnet/maui-labs/blob/ce18150fc248e0239d2ee69d23c368434549246f/src/Testing/README.md#L82-L111) says reports no test.
 On Mac Catalyst the app ends with `PlatformNotSupportedException` from `Console.CancelKeyPress`, and on iOS no test result arrives.
 
-Issue: (link follows)
+Issue: https://github.com/dotnet/maui-labs/issues/1134
 
 ## Run it
 
