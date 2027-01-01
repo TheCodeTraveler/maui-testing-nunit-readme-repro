@@ -1,6 +1,6 @@
 # Microsoft.Maui.Testing: the README's "Switch to NUnit" steps end in a crash
 
-A `mauitest` project changed as [Switch to NUnit](https://github.com/dotnet/maui-labs/blob/ce18150fc248e0239d2ee69d23c368434549246f/src/Testing/README.md#L82-L111) says runs no test.
+A `mauitest` project changed as [Switch to NUnit](https://github.com/dotnet/maui-labs/blob/ce18150fc248e0239d2ee69d23c368434549246f/src/Testing/README.md#L82-L111) says reports no test.
 On Mac Catalyst the app ends with `PlatformNotSupportedException` from `Console.CancelKeyPress`, and on iOS no test result arrives.
 
 Issue: (link follows)
@@ -24,8 +24,9 @@ dotnet test -f net11.0-maccatalyst
   .NET MAUI is pinned to 11.0.20, because the template's default version doesn't restore.
 - `readme.patch`: the README's NUnit steps, with its versions.
 - `fix.patch`: the same steps with versions that work.
-- `repro.sh`: the three jobs of [the workflow](.github/workflows/repro.yml).
-  - `bug` applies `readme.patch` and passes while no test runs.
+- `repro.sh`: the four jobs of [the workflow](.github/workflows/repro.yml).
+  - `bug` applies `readme.patch` and passes while no test is reported.
+  - `nunit-4.4.0` uses the README's NUnit version with the working adapter: Mac Catalyst passes, and iOS still reports nothing.
   - `control` runs the template as it comes, with MSTest.
   - `fix` applies `fix.patch` and runs the NUnit test on both platforms.
 

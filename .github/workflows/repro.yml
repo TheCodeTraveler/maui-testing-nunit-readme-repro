@@ -1,4 +1,4 @@
-# Green only when the bug shows and the control is clean, so a fixed bug turns the "bug" job red.
+# Green only when the bug shows and the control is clean, so a fixed bug turns the "bug" or "nunit-4.4.0" job red.
 name: repro
 
 on:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [ bug, control, fix ]
+        job: [ bug, nunit-4.4.0, control, fix ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         timeout-minutes: 5

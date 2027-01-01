@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# usage: ./repro.sh <bug|control|fix> <simulator id>
+# usage: ./repro.sh <bug|nunit-4.4.0|control|fix> <simulator id>
 set -uo pipefail
 cd "$(dirname "$0")" || exit
 job=$1
@@ -63,6 +63,18 @@ case $job in
 		expect "dotnet test fails" failed
 		expect "Console.CancelKeyPress is not supported" printed "add_CancelKeyPress"
 
+		run ios
+		expect "dotnet test fails" failed
+		expect "no test result arrives" printed "Test app did not report any test results"
+		;;
+	nunit-4.4.0)
+		# The README's NUnit version with an adapter that works.
+		apply fix.patch
+		sed -i.bak 's/"NUnit" Version="5.1.0"/"NUnit" Version="4.4.0"/' Repro.csproj
+		rm Repro.csproj.bak
+		expect "the project uses NUnit 4.4.0" grep -q '"NUnit" Version="4.4.0"' Repro.csproj
+		run maccatalyst
+		one_test_passed
 		run ios
 		expect "dotnet test fails" failed
 		expect "no test result arrives" printed "Test app did not report any test results"
